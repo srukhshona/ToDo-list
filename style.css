@@ -1,0 +1,977 @@
+:root {
+    --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    --success-gradient: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+    --glass-bg: rgba(255, 255, 255, 0.1);
+    --glass-border: rgba(255, 255, 255, 0.2);
+    --text-primary: #ffffff;
+    --text-secondary: rgba(255, 255, 255, 0.7);
+    --shadow-sm: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    --shadow-lg: 0 15px 45px 0 rgba(0, 0, 0, 0.3);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Animated Gradient Background */
+.gradient-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+}
+
+.gradient-1, .gradient-2, .gradient-3 {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    animation: gradientShift 15s ease infinite;
+}
+
+.gradient-1 {
+    background: linear-gradient(135deg, #ff6b6b, #4ecdc4);
+    clip-path: circle(40% at 30% 50%);
+    animation: float1 20s ease infinite;
+}
+
+.gradient-2 {
+    background: linear-gradient(135deg, #a8e6cf, #d4a5a5);
+    clip-path: circle(30% at 80% 70%);
+    animation: float2 25s ease infinite;
+}
+
+.gradient-3 {
+    background: linear-gradient(135deg, #ffd3b6, #ff8e8e);
+    clip-path: circle(35% at 20% 80%);
+    animation: float3 22s ease infinite;
+}
+
+@keyframes gradientShift {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+@keyframes float1 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(-5%, -5%) scale(1.1); }
+}
+
+@keyframes float2 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(5%, 5%) scale(1.15); }
+}
+
+@keyframes float3 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(-3%, 3%) scale(1.05); }
+}
+
+/* Floating Particles */
+.particles {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+.particle {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    animation: particleFloat 10s infinite;
+}
+
+.particle:nth-child(1) { top: 20%; left: 10%; animation-delay: 0s; }
+.particle:nth-child(2) { top: 60%; left: 80%; animation-delay: 2s; }
+.particle:nth-child(3) { top: 80%; left: 30%; animation-delay: 4s; }
+.particle:nth-child(4) { top: 30%; left: 70%; animation-delay: 6s; }
+.particle:nth-child(5) { top: 70%; left: 20%; animation-delay: 8s; }
+
+@keyframes particleFloat {
+    0%, 100% { transform: translateY(0) scale(1); opacity: 0.3; }
+    50% { transform: translateY(-50px) scale(1.5); opacity: 0.8; }
+}
+
+/* App Container */
+.app-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Glass Morphism */
+.glass-morphism {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    border-radius: 30px;
+    box-shadow: var(--shadow-sm);
+}
+
+/* Sections */
+.section {
+    max-width: 600px;
+    width: 100%;
+    padding: 40px;
+    animation: sectionEnter 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+@keyframes sectionEnter {
+    from {
+        opacity: 0;
+        transform: translateY(50px) scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Welcome Section */
+.welcome-content {
+    text-align: center;
+}
+
+.floating-icon {
+    font-size: 5em;
+    animation: bounce 2s infinite;
+    margin-bottom: 20px;
+    display: inline-block;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+.welcome-title {
+    font-size: 3em;
+    color: var(--text-primary);
+    margin-bottom: 15px;
+    font-weight: 700;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.gradient-text {
+    background: linear-gradient(135deg, #667eea, #764ba2, #f093fb);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-size: 200% 200%;
+    animation: gradientFlow 5s ease infinite;
+}
+
+@keyframes gradientFlow {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+.welcome-text {
+    color: var(--text-secondary);
+    font-size: 1.2em;
+    margin-bottom: 40px;
+    letter-spacing: 1px;
+}
+
+/* Buttons */
+.button-group {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 16px 32px;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+    overflow: hidden;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-primary {
+    background: var(--primary-gradient);
+    color: white;
+}
+
+.btn-secondary {
+    background: var(--secondary-gradient);
+    color: white;
+}
+
+.btn-create {
+    background: var(--success-gradient);
+    color: #2d3748;
+    width: 100%;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.btn-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+    pointer-events: none;
+}
+
+.btn:hover .btn-glow {
+    width: 300px;
+    height: 300px;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+/* Section Header */
+.section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 30px;
+}
+
+.back-btn {
+    width: 50px;
+    height: 50px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    font-size: 1.5em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.back-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateX(-5px);
+}
+
+.header-spacer {
+    width: 50px;
+}
+
+.section-title {
+    font-size: 2em;
+    color: var(--text-primary);
+    font-weight: 700;
+    text-align: center;
+}
+
+/* Add Todo Container */
+.input-wrapper {
+    position: relative;
+    margin-bottom: 30px;
+}
+
+.todo-input {
+    width: 100%;
+    padding: 18px 60px 18px 20px;
+    border: 2px solid transparent;
+    border-radius: 50px;
+    font-size: 1em;
+    background: rgba(255, 255, 255, 0.15);
+    color: white;
+    transition: all 0.3s ease;
+}
+
+.todo-input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.todo-input:focus {
+    outline: none;
+    border-color: rgba(255, 255, 255, 0.5);
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.add-btn {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 45px;
+    height: 45px;
+    border: none;
+    border-radius: 50%;
+    background: var(--primary-gradient);
+    color: white;
+    font-size: 1.2em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.add-btn:hover {
+    transform: translateY(-50%) scale(1.1);
+    box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+}
+
+/* Todo List */
+.current-todos {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 30px;
+    padding: 25px;
+}
+
+.list-subtitle {
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+    font-size: 1.2em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.subtitle-icon {
+    font-size: 1.3em;
+}
+
+.todo-list {
+    list-style: none;
+    max-height: 350px;
+    overflow-y: auto;
+    padding-right: 10px;
+}
+
+.todo-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.todo-list::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+}
+
+.todo-list::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 10px;
+}
+
+.todo-list li {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 15px 20px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    animation: todoEnter 0.3s ease;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+}
+
+.todo-list li:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.2);
+    transform: translateX(5px);
+}
+
+@keyframes todoEnter {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Custom Checkbox - Modern Style */
+.checkbox-circle {
+    min-width: 30px;
+    width: 30px;
+    height: 30px;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    font-size: 16px;
+    color: white;
+    background: transparent;
+    position: relative;
+    overflow: hidden;
+}
+
+.checkbox-circle::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: var(--success-gradient);
+    border-radius: 10px;
+    transform: scale(0);
+    transition: transform 0.3s ease;
+}
+
+.checkbox-circle.completed {
+    border-color: transparent;
+    animation: pop 0.3s ease;
+}
+
+.checkbox-circle.completed::before {
+    transform: scale(1);
+}
+
+.checkbox-circle span {
+    position: relative;
+    z-index: 1;
+    transform: scale(0);
+    transition: transform 0.2s ease 0.1s;
+}
+
+.checkbox-circle.completed span {
+    transform: scale(1);
+}
+
+@keyframes pop {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+/* Todo Text */
+.todo-text {
+    flex: 1;
+    font-size: 1.1em;
+    color: white;
+    transition: all 0.3s ease;
+    word-break: break-word;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.todo-text.completed {
+    text-decoration: line-through;
+    color: rgba(255, 255, 255, 0.4);
+    text-decoration-color: rgba(255, 255, 255, 0.8);
+    text-decoration-thickness: 2px;
+}
+
+/* Delete Button */
+.delete-todo {
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    font-size: 1.3em;
+    padding: 8px;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    opacity: 0.5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.todo-list li:hover .delete-todo {
+    opacity: 1;
+}
+
+.delete-todo:hover {
+    background: rgba(255, 99, 99, 0.2);
+    color: #ff6b6b;
+    transform: scale(1.1) rotate(5deg);
+}
+
+/* My Lists Grid */
+.lists-grid {
+    display: grid;
+    gap: 25px;
+    max-height: 500px;
+    overflow-y: auto;
+    padding-right: 10px;
+}
+
+.lists-grid::-webkit-scrollbar {
+    width: 6px;
+}
+
+.lists-grid::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+}
+
+.lists-grid::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 10px;
+}
+
+/* Todo List Card */
+.todo-list-card {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 30px;
+    padding: 25px;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+    animation: cardEnter 0.5s ease;
+}
+
+@keyframes cardEnter {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.todo-list-card:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-5px) scale(1.02);
+}
+
+.list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.list-title {
+    color: white;
+    font-size: 1.3em;
+    font-weight: 600;
+    background: linear-gradient(135deg, #fff, rgba(255,255,255,0.8));
+    -webkit-background-clip: text; 
+    -webkit-text-fill-color: transparent;
+}
+
+.list-date {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.9em;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 5px 12px;
+    border-radius: 50px;
+}
+
+.list-items {
+    margin-bottom: 20px;
+}
+
+.list-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    color: white;
+    animation: itemFade 0.3s ease;
+}
+
+@keyframes itemFade {
+    from { opacity: 0; transform: translateX(-10px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+.list-item .small-checkbox {
+    min-width: 22px;
+    width: 22px;
+    height: 22px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    color: white;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.list-item .small-checkbox::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: var(--success-gradient);
+    transform: scale(0);
+    transition: transform 0.3s ease;
+}
+
+.list-item .small-checkbox.completed {
+    border-color: transparent;
+}
+
+.list-item .small-checkbox.completed::before {
+    transform: scale(1);
+}
+
+.list-item .small-checkbox span {
+    position: relative;
+    z-index: 1;
+    transform: scale(0);
+    transition: transform 0.2s ease 0.1s;
+}
+
+.list-item .small-checkbox.completed span {
+    transform: scale(1);
+}
+
+.list-item .item-text {
+    font-size: 1em;
+    transition: all 0.3s ease;
+}
+
+.list-item .item-text.completed {
+    text-decoration: line-through;
+    color: rgba(255, 255, 255, 0.3);
+    text-decoration-color: rgba(255, 255, 255, 0.5);
+}
+
+/* List Action Buttons */
+.list-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.list-action-btn {
+    flex: 1;
+    padding: 14px;
+    border: none;
+    border-radius: 20px;
+    font-size: 1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.list-action-btn.use {
+    background: var(--primary-gradient);
+}
+
+.list-action-btn.delete {
+    background: linear-gradient(135deg, #ff6b6b, #ee5a5a);
+}
+
+.list-action-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+}
+
+.list-action-btn:active {
+    transform: translateY(0);
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.empty-state i {
+    font-size: 4em;
+    margin-bottom: 20px;
+    display: block;
+    animation: float 3s ease infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.empty-state h3 {
+    font-size: 1.8em;
+    margin-bottom: 10px;
+    color: white;
+}
+
+/* Utilities */
+.hidden {
+    display: none !important;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .section {
+        padding: 30px 20px;
+    }
+    
+    .welcome-title {
+        font-size: 2.2em;
+    }
+    
+    .button-group {
+        flex-direction: column;
+    }
+    
+    .btn {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .section-header {
+        margin-bottom: 20px;
+    }
+    
+    .section-title {
+        font-size: 1.6em;
+    }
+    
+    .back-btn, .header-spacer {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .todo-list li {
+        padding: 12px 15px;
+    }
+    
+    .checkbox-circle {
+        min-width: 26px;
+        width: 26px;
+        height: 26px;
+        border-radius: 8px;
+    }
+    
+    .list-actions {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 480px) {
+    .section {
+        padding: 25px 15px;
+    }
+    
+    .welcome-title {
+        font-size: 1.8em;
+    }
+    
+    .floating-icon {
+        font-size: 3em;
+    }
+    
+    .todo-input {
+        padding: 15px 50px 15px 15px;
+    }
+    
+    .add-btn {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .todo-text {
+        font-size: 0.95em;
+    }
+}
+
+/* Loading Animation */
+.loading-spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 20px auto;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Custom Alert */
+.custom-alert {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 15px 30px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    font-weight: 600;
+    z-index: 1000;
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+/* Enhanced White Dove Animation */
+.floating-icon {
+    font-size: 5em;
+    animation: doveFlight 3s ease-in-out infinite;
+    margin-bottom: 20px;
+    display: inline-block;
+    filter: drop-shadow(0 10px 15px rgba(255, 255, 255, 0.3));
+    transform-origin: center;
+}
+
+@keyframes doveFlight {
+    0% {
+        transform: translateY(0) rotate(0deg) scale(1);
+    }
+    25% {
+        transform: translateY(-15px) rotate(-5deg) scale(1.1);
+    }
+    50% {
+        transform: translateY(0) rotate(0deg) scale(1);
+    }
+    75% {
+        transform: translateY(-10px) rotate(5deg) scale(1.05);
+    }
+    100% {
+        transform: translateY(0) rotate(0deg) scale(1);
+    }
+}
+
+/* White Dove glow effect on hover */
+.floating-icon:hover {
+    animation: doveGlow 1s ease-in-out infinite;
+    cursor: pointer;
+}
+
+@keyframes doveGlow {
+    0%, 100% {
+        filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.5));
+        transform: scale(1);
+    }
+    50% {
+        filter: drop-shadow(0 0 30px rgba(255, 255, 255, 0.9));
+        transform: scale(1.2);
+    }
+}
+
+/* Create button dove animation */
+.btn-create .btn-icon {
+    display: inline-block;
+    animation: gentleWing 2s ease-in-out infinite;
+    transform-origin: center;
+}
+
+@keyframes gentleWing {
+    0%, 100% {
+        transform: rotate(0deg) scale(1);
+    }
+    25% {
+        transform: rotate(-10deg) scale(1.1);
+    }
+    75% {
+        transform: rotate(10deg) scale(1.1);
+    }
+}
+
+/* Add white dove particles */
+.dove-particle {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y="90" font-size="90">🕊️</text></svg>');
+    background-size: contain;
+    opacity: 0;
+    pointer-events: none;
+    animation: doveParticle 4s ease-out forwards;
+}
+
+@keyframes doveParticle {
+    0% {
+        opacity: 0.8;
+        transform: translateY(0) rotate(0deg) scale(0.5);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-100px) rotate(360deg) scale(1.5);
+    }
+}
+
+/* Peaceful theme enhancements */
+.glass-morphism {
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.welcome-text {
+    color: rgba(255, 255, 255, 0.95);
+    text-shadow: 0 2px 10px rgba(255, 255, 255, 0.2);
+}
+
+/* Responsive dove */
+@media (max-width: 768px) {
+    .floating-icon {
+        font-size: 3.5em;
+    }
+    
+    @keyframes doveFlight {
+        0%, 100% { transform: translateY(0) rotate(0deg); }
+        50% { transform: translateY(-10px) rotate(-3deg); }
+    }
+}
+
+@media (max-width: 480px) {
+    .floating-icon {
+        font-size: 3em;
+    }
+}

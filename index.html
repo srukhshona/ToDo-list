@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo List - White Dove</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="gradient-bg">
+        <div class="gradient-1"></div>
+        <div class="gradient-2"></div>
+        <div class="gradient-3"></div>
+    </div>
+
+    <!-- Floating Particles -->
+    <div class="particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="app-container">
+        <!-- Welcome Section -->
+        <div class="section welcome-section glass-morphism" id="welcomeSection">
+            <div class="welcome-content">
+                <div class="floating-icon">🕊️</div> <!-- White Dove here -->
+                <h1 class="welcome-title">Welcome to <span class="gradient-text">White Dove</span></h1>
+                <p class="welcome-text">Peacefully organize your thoughts</p>
+                
+                <div class="button-group">
+                    <button class="btn btn-primary" onclick="showAddTodo()">
+                        <span class="btn-icon">➕</span>
+                        <span class="btn-text">Create List</span>
+                        <div class="btn-glow"></div>
+                    </button>
+                    
+                    <button class="btn btn-secondary" onclick="showMyLists()">
+                        <span class="btn-icon">📚</span>
+                        <span class="btn-text">My Lists</span>
+                        <div class="btn-glow"></div>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add Todo Section -->
+        <div class="section add-todo-section hidden glass-morphism" id="addTodoSection">
+            <div class="section-header">
+                <button class="back-btn" onclick="showWelcome()">
+                    <span class="back-icon">←</span>
+                </button>
+                <h2 class="section-title">Create <span class="gradient-text">New List</span></h2>
+                <div class="header-spacer"></div>
+            </div>
+            
+            <div class="add-todo-container">
+                <div class="input-wrapper">
+                    <input type="text" 
+                           id="todoInput" 
+                           placeholder="What needs to be done?" 
+                           class="todo-input"
+                           onkeypress="handleKeyPress(event)">
+                    <button class="add-btn" onclick="addTodoItem()">
+                        <span>➕</span>
+                    </button>
+                </div>
+
+                <div class="current-todos">
+                    <h3 class="list-subtitle">
+                        <span class="subtitle-icon">📝</span>
+                        Current Items
+                    </h3>
+                    
+                    <ul class="todo-list" id="todoList"></ul>
+                </div>
+
+                <button class="btn btn-create" onclick="createTodoList()">
+                    <span class="btn-icon">🕊️</span> <!-- White Dove here -->
+                    <span class="btn-text">Create List</span>
+                    <div class="btn-glow"></div>
+                </button>
+            </div>
+        </div>
+
+        <!-- My Lists Section -->
+        <div class="section my-lists-section hidden glass-morphism" id="myListsSection">
+            <div class="section-header">
+                <button class="back-btn" onclick="showWelcome()">
+                    <span class="back-icon">←</span>
+                </button>
+                <h2 class="section-title">My <span class="gradient-text">Collections</span></h2>
+                <div class="header-spacer"></div>
+            </div>
+            
+            <div class="lists-grid" id="listsContainer"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
